@@ -46,8 +46,21 @@ if pregunta:
         with st.spinner("Generando respuesta..."):
             try:
                 respuesta = responder(pregunta)
-            except Exception:
-                respuesta = "No fue posible generar una respuesta. Intenta nuevamente."
+
+            except Exception as error:
+
+                # Registrar el error en Render
+                print(
+                    f"Error de Gemini: {type(error).__name__}, "
+                    f"Codigo: {getattr(error, 'code', 'desconocido')}, "
+                    f"Estado: {getattr(error, 'status', 'desconocido')}",
+                    flush=True
+                )
+
+                respuesta = (
+                    "No fue posible generar una respuesta. "
+                    "Intenta nuevamente."
+                )
 
         st.markdown(respuesta)
 
